@@ -1,0 +1,99 @@
+ {% extends 'base.html.twig' %}
+
+{% block title %}Login{% endblock %}
+
+{% block body %}
+<div style="max-width: 400px; margin: 80px auto; font-family: Arial, sans-serif;">
+    <h2>Login</h2>
+
+    {% if error %}
+        <div style="color: red; margin-bottom: 15px;">{{ error }}</div>
+    {% endif %}
+
+    <form method="POST" action="{{ path('app_login') }}">
+        <div style="margin-bottom: 15px;">
+            <label for="usertype">User Type:</label><br>
+            <select id="usertype" name="usertype" required style="width: 100%; padding: 8px; border-radius: 5px; border: 1px solid #ccc;">
+                <option value="" disabled {% if not usertype %}selected{% endif %}>Select user type</option>
+                <option value="CMPDI" {% if usertype == 'CMPDI' %}selected{% endif %}>CMPDI</option>
+                <option value="NECL" {% if usertype == 'NECL' %}selected{% endif %}>NECL</option>
+                <option value="GSI" {% if usertype == 'GSI' %}selected{% endif %}>GSI</option>
+                <option value="NLCIL" {% if usertype == 'NLCIL' %}selected{% endif %}>NLCIL</option>
+                <option value="SCCL" {% if usertype == 'SCCL' %}selected{% endif %}>SCCL</option>
+            </select>
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label for="username">Username:</label><br>
+            <input
+                type="text"
+                id="username"
+                name="username"
+                value="{{ username|e }}"
+                required
+                style="width: 100%; padding: 8px; border-radius: 5px; border: 1px solid #ccc;"
+            >
+        </div>
+
+        <div style="margin-bottom: 20px;">
+            <label for="password">Password:</label><br>
+            <input
+                type="password"
+                id="password"
+                name="password"
+                required
+                style="width: 100%; padding: 8px; border-radius: 5px; border: 1px solid #ccc;"
+            >
+        </div>
+
+        <button type="submit" style="width: 100%; padding: 10px; background: #2575fc; color: white; border: none; border-radius: 5px; font-weight: bold;">
+            Login
+        </button>
+    </form>
+</div>
+{% endblock %} 
+
+
+
+
+{# {% extends 'base.html.twig' %}
+
+{% block title %}Login{% endblock %}
+
+{% block body %}
+<div class="container mt-5" style="max-width: 500px;">
+    <h2 class="text-center mb-4">User Login</h2>
+
+    {% if error %}
+        <div class="alert alert-danger">
+            {{ error }}
+        </div>
+    {% endif %}
+
+    <form method="post" action="{{ path('app_login') }}">
+        <div class="mb-3">
+            <label for="usertype" class="form-label">User Type</label>
+            <select class="form-select" name="usertype" id="usertype" required>
+                <option value="" disabled selected>Select user type</option>
+                <option value="CMPDI" {% if usertype == 'CMPDI' %}selected{% endif %}>CMPDI</option>
+                <option value="NECL" {% if usertype == 'NECL' %}selected{% endif %}>NECL</option>
+                <option value="GSI" {% if usertype == 'GSI' %}selected{% endif %}>GSI</option>
+                <option value="NLCIL" {% if usertype == 'NLCIL' %}selected{% endif %}>NLCIL</option>
+                <option value="SCCL" {% if usertype == 'SCCL' %}selected{% endif %}>SCCL</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label for="username" class="form-label">Username</label>
+            <input type="text" class="form-control" name="username" id="username" value="{{ username }}" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="password" class="form-label">Password</label>
+            <input type="password" class="form-control" name="password" id="password" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">Login</button>
+    </form>
+</div>
+{% endblock %} #}

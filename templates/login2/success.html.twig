@@ -1,0 +1,9 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Login Success{% endblock %}
+
+{% block body %}
+    <h1>Welcome, {{ user.username }}!</h1>
+    <p>You have successfully logged in.</p>
+    <a href="{{ path('app_logout2') }}">Logout</a>
+{% endblock %}

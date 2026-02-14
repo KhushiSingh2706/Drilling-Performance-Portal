@@ -1,0 +1,727 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <style>
+        :root {
+            --sidebar-width: 250px;
+            --primary-color: #4361ee;
+            --secondary-color: #3f37c9;
+            --accent-color: #4895ef;
+            --dark-color: #212529;
+            --light-color: #f8f9fa;
+        }
+        
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f8f9fa;
+            min-height: 100vh;
+        }
+        
+        .sidebar {
+            height: 100vh;
+            background-color: var(--dark-color);
+            color: white;
+            position: fixed;
+            width: var(--sidebar-width);
+            transition: all 0.3s;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+        
+        .sidebar-brand {
+            padding: 1.5rem;
+            font-weight: 600;
+            font-size: 1.25rem;
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .sidebar-nav {
+            padding: 1rem 0;
+        }
+        
+        .sidebar-link {
+            color: rgba(255,255,255,0.8);
+            padding: 0.75rem 1.5rem;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            transition: all 0.2s;
+        }
+        
+        .sidebar-link:hover, .sidebar-link.active {
+            color: white;
+            background-color: rgba(255,255,255,0.1);
+        }
+        
+        .sidebar-link i {
+            margin-right: 0.75rem;
+            font-size: 1.1rem;
+        }
+        
+        .submenu {
+            padding-left: 2.5rem;
+            display: none;
+        }
+        
+        .submenu.show {
+            display: block;
+        }
+        
+        .submenu-link {
+            color: rgba(255,255,255,0.6);
+            padding: 0.5rem 1.5rem;
+            text-decoration: none;
+            display: block;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+        
+        .submenu-link:hover {
+            color: white;
+        }
+        
+        .sidebar-footer {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            padding: 1rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .main-content {
+            margin-left: var(--sidebar-width);
+            padding: 1.5rem;
+            transition: all 0.3s;
+        }
+        
+        .navbar {
+            background-color: white;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            z-index: 100;
+        }
+        
+        .card {
+            border: none;
+            border-radius: 0.5rem;
+            box-shadow: 0 0.125rem 0.25rem rgba(0,0,0,0.075);
+            transition: transform 0.2s;
+            margin-bottom: 1.5rem;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card-header {
+            background-color: white;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            font-weight: 600;
+        }
+        
+        .stats-card {
+            border-left: 4px solid var(--primary-color);
+        }
+        
+        .stats-card .card-title {
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+        
+        .stats-card .card-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .stats-card .card-icon {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+        
+        .chart-container {
+            position: relative;
+            height: 300px;
+            width: 100%;
+        }
+        
+        .table-responsive {
+            border-radius: 0.5rem;
+            overflow: hidden;
+        }
+        
+        .data-table {
+            width: 100%;
+        }
+        
+        .data-table th {
+            background-color: var(--dark-color);
+            color: white;
+            font-weight: 500;
+        }
+        
+        .filter-section {
+            background-color: white;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 0.125rem 0.25rem rgba(0,0,0,0.075);
+        }
+        
+        .form-select, .form-control {
+            border-radius: 0.25rem;
+            border: 1px solid #ced4da;
+        }
+        
+        .badge-primary {
+            background-color: var(--primary-color);
+        }
+        
+        @media (max-width: 992px) {
+            .sidebar {
+                left: -250px;
+            }
+            .sidebar.active {
+                left: 0;
+            }
+            .main-content {
+                margin-left: 0;
+            }
+            .navbar-toggler {
+                display: block;
+            }
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+<div class="d-flex">
+    <!-- Sidebar -->
+<!-- Sidebar -->
+<div class="sidebar">
+    <div class="sidebar-brand">
+        <i class="bi bi-speedometer2 me-2"></i> Admin Panel
+    </div>
+
+    <div class="sidebar-nav">
+        <a href="{{ path('app_dashboard') }}" class="sidebar-link {% if app.request.get('_route') == 'app_dashboard' %}active{% endif %}">
+            <i class="bi bi-speedometer2"></i> Dashboard
+        </a>
+
+        <a href="#" class="sidebar-link">
+            <i class="bi bi-envelope"></i> Inbox
+            <span class="badge bg-danger ms-auto">5</span>
+        </a>
+
+        <a href="#" class="sidebar-link">
+            <i class="bi bi-grid"></i> Module
+        </a>
+
+        <!-- Forms Dropdown -->
+        <a class="sidebar-link" data-bs-toggle="collapse" href="#formMenu" role="button" aria-expanded="{% if app.request.get('_route') in ['blockmeta_new', 'drilling_new', 'block_register'] %}true{% else %}false{% endif %}" aria-controls="formMenu">
+            <i class="bi bi-file-earmark-text"></i> Forms
+            <i class="bi bi-chevron-down ms-auto"></i>
+        </a>
+        <div class="collapse submenu {% if app.request.get('_route') in ['blockmeta_new', 'drilling_new', 'block_register'] %}show{% endif %}" id="formMenu">
+            <a href="{{ path('blockmeta_new') }}" class="submenu-link {% if app.request.get('_route') == 'blockmeta_new' %}text-white fw-bold{% endif %}">Annexure 1 - Block Meta Detail</a>
+            <a href="{{ path('drilling_new') }}" class="submenu-link {% if app.request.get('_route') == 'drilling_new' %}text-white fw-bold{% endif %}">Annexure 2 - Drilling Detail</a>
+            <a href="{{ path('block_register') }}" class="submenu-link {% if app.request.get('_route') == 'block_register' %}text-white fw-bold{% endif %}">Annexure 3 - Block Detail</a>
+        </div>
+
+        <a href="{{ path('logout') }}" class="sidebar-link">
+            <i class="bi bi-box-arrow-right"></i> Logout
+        </a>
+    </div>
+
+    <div class="sidebar-footer">
+        <div class="d-flex align-items-center">
+            <img src="https://placehold.co/40" alt="Profile" class="rounded-circle me-2">
+            <div>
+                <div class="fw-bold">Admin User</div>
+                <small>Administrator</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Navbar -->
+        <nav class="navbar navbar-expand-lg mb-4 rounded">
+            <div class="container-fluid">
+                <button class="navbar-toggler d-lg-none" type="button">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                
+                <div class="d-flex align-items-center">
+                    <h5 class="mb-0">Dashboard Overview</h5>
+                </div>
+                
+                <div class="d-flex align-items-center">
+                    <div class="input-group me-3" style="max-width: 300px;">
+                        <input type="text" class="form-control" placeholder="Search...">
+                        <button class="btn btn-outline-secondary" type="button">
+                            <i class="bi bi-search"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="dropdown">
+                        <a href="#" class="nav-link dropdown-toggle" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-bell fs-5"></i>
+                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                                3
+                            </span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><h6 class="dropdown-header">Notifications</h6></li>
+                            <li><a class="dropdown-item" href="#">New project created</a></li>
+                            <li><a class="dropdown-item" href="#">Task completed</a></li>
+                            <li><a class="dropdown-item" href="#">New message received</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </nav>
+        
+        <!-- Stats Cards -->
+        <div class="row">
+            <div class="col-md-6 col-lg-3">
+                <div class="card stats-card">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <p class="card-title">Total Blocks</p>
+                                <h4 class="card-value">128</h4>
+                                <span class="text-success small"><i class="bi bi-arrow-up"></i> 12.5%</span>
+                            </div>
+                            <div class="card-icon">
+                                <i class="bi bi-collection"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-3">
+                <div class="card stats-card">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <p class="card-title">Active Projects</p>
+                                <h4 class="card-value">24</h4>
+                                <span class="text-success small"><i class="bi bi-arrow-up"></i> 4.3%</span>
+                            </div>
+                            <div class="card-icon">
+                                <i class="bi bi-folder"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-3">
+                <div class="card stats-card">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <p class="card-title">Completed Drills</p>
+                                <h4 class="card-value">1,458</h4>
+                                <span class="text-danger small"><i class="bi bi-arrow-down"></i> 3.8%</span>
+                            </div>
+                            <div class="card-icon">
+                                <i class="bi bi-activity"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-3">
+                <div class="card stats-card">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <p class="card-title">This Month</p>
+                                <h4 class="card-value">78</h4>
+                                <span class="text-success small"><i class="bi bi-arrow-up"></i> 8.2%</span>
+                            </div>
+                            <div class="card-icon">
+                                <i class="bi bi-calendar-month"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Filter Section -->
+        <div class="filter-section">
+            <div class="row">
+                <div class="col-md-3">
+                    <label class="form-label">State</label>
+                    <select class="form-select">
+                        <option selected>All States</option>
+                        <option>State 1</option>
+                        <option>State 2</option>
+                        <option>State 3</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Coal Field</label>
+                    <select class="form-select">
+                        <option selected>All Coal Fields</option>
+                        <option>Field 1</option>
+                        <option>Field 2</option>
+                        <option>Field 3</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">From Date</label>
+                    <input type="date" class="form-control datepicker">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">To Date</label>
+                    <input type="date" class="form-control datepicker">
+                </div>
+            </div>
+            <div class="row mt-3">
+                <div class="col-md-12">
+                    <button class="btn btn-primary me-2">
+                        <i class="bi bi-funnel"></i> Apply Filters
+                    </button>
+                    <button class="btn btn-outline-secondary">
+                        <i class="bi bi-arrow-counterclockwise"></i> Reset
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Charts Row -->
+        <div class="row mb-4">
+            <div class="col-lg-6">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">Drilling Progress by State</h5>
+                        <div class="dropdown">
+                            <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                                Monthly
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><a class="dropdown-item" href="#">Daily</a></li>
+                                <li><a class="dropdown-item" href="#">Weekly</a></li>
+                                <li><a class="dropdown-item" href="#">Monthly</a></li>
+                                <li><a class="dropdown-item" href="#">Yearly</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="chart-container">
+                            <canvas id="progressChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-6">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">Drilling Status Distribution</h5>
+                        <button class="btn btn-sm btn-outline-secondary">
+                            <i class="bi bi-download"></i> Export
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <div class="chart-container">
+                            <canvas id="statusChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Recent Activity -->
+        <div class="row mb-4">
+            <div class="col-lg-8">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">Recent Drilling Activity</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table data-table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Block</th>
+                                        <th>Date</th>
+                                        <th>Type</th>
+                                        <th>Achievement</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for drill in drillingDetails|slice(0, 5) %}
+                                    <tr>
+                                        <td>{{ drill.block }}</td>
+                                        <td>{{ drill.date ? drill.date|date('d-m-Y') : '' }}</td>
+                                        <td>Core Drilling</td>
+                                        <td>{{ drill.drillingAchievement }} m</td>
+                                        <td>
+                                            <span class="badge bg-success">Completed</span>
+                                        </td>
+                                        <td>
+                                            <button class="btn btn-sm btn-outline-primary">
+                                                <i class="bi bi-eye"></i> View
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">Quick Actions</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-primary">
+                                <i class="bi bi-plus-circle"></i> Add New Block
+                            </button>
+                            <button class="btn btn-outline-primary">
+                                <i class="bi bi-file-earmark-plus"></i> Create Report
+                            </button>
+                            <button class="btn btn-outline-secondary">
+                                <i class="bi bi-upload"></i> Import Data
+                            </button>
+                            <button class="btn btn-outline-danger">
+                                <i class="bi bi-gear"></i> Settings
+                            </button>
+                        </div>
+                        
+                        <hr>
+                        
+                        <h6 class="mb-3">Recent Notifications</h6>
+                        <div class="list-group">
+                            <a href="#" class="list-group-item list-group-item-action">
+                                <div class="d-flex justify-content-between">
+                                    <small class="text-primary">New Project</small>
+                                    <small class="text-muted">2 min ago</small>
+                                </div>
+                                <p class="mb-0 small">New drilling project created for Block A-32</p>
+                            </a>
+                            <a href="#" class="list-group-item list-group-item-action">
+                                <div class="d-flex justify-content-between">
+                                    <small class="text-success">Completed</small>
+                                    <small class="text-muted">1 hour ago</small>
+                                </div>
+                                <p class="mb-0 small">Project B-12 completed successfully</p>
+                            </a>
+                            <a href="#" class="list-group-item list-group-item-action">
+                                <div class="d-flex justify-content-between">
+                                    <small class="text-warning">Warning</small>
+                                    <small class="text-muted">3 hours ago</small>
+                                </div>
+                                <p class="mb-0 small">Low progress on Project C-45</p>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Detailed Tables -->
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">Block Meta Details</h5>
+                        <button class="btn btn-sm btn-outline-primary">
+                            <i class="bi bi-download"></i> Export Excel
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table data-table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Block</th>
+                                        <th>Coal Field</th>
+                                        <th>State</th>
+                                        <th>District 1</th>
+                                        <th>District 2</th>
+                                        <th>Agency</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for block in blockMetaDetails|slice(0, 5) %}
+                                    <tr>
+                                        <td>{{ block.block }}</td>
+                                        <td>{{ block.coalField }}</td>
+                                        <td>{{ block.state }}</td>
+                                        <td>{{ block.district1 }}</td>
+                                        <td>{{ block.district2 }}</td>
+                                        <td>{{ block.agency }}</td>
+                                        <td>
+                                            <span class="badge bg-primary">Active</span>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="d-flex justify-content-between mt-3">
+                            <div>Showing 1 to 5 of {{ blockMetaDetails|length }} entries</div>
+                            <nav aria-label="Page navigation">
+                                <ul class="pagination pagination-sm">
+                                    <li class="page-item disabled">
+                                        <a class="page-link" href="#" tabindex="-1">Previous</a>
+                                    </li>
+                                    <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                                    <li class="page-item"><a class="page-link" href="#">2</a></li>
+                                    <li class="page-item"><a class="page-link" href="#">3</a></li>
+                                    <li class="page-item">
+                                        <a class="page-link" href="#">Next</a>
+                                    </li>
+                                </ul>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- JavaScript Libraries -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+<script>
+    // Initialize date pickers
+    flatpickr(".datepicker", {
+        dateFormat: "Y-m-d",
+    });
+    
+    // Toggle sidebar on mobile
+    document.querySelector('.navbar-toggler').addEventListener('click', function() {
+        document.querySelector('.sidebar').classToggle('active');
+    });
+    
+    // Progress Chart
+    const progressCtx = document.getElementById('progressChart').getContext('2d');
+    const progressChart = new Chart(progressCtx, {
+        type: 'bar',
+        data: {
+            labels: {{ blockNames|json_encode|raw }},
+            datasets: [{
+                label: 'Drilling Progress (m)',
+                data: {{ blockCounts|json_encode|raw }},
+                backgroundColor: [
+                    'rgba(54, 162, 235, 0.7)',
+                    'rgba(255, 99, 132, 0.7)',
+                    'rgba(255, 206, 86, 0.7)',
+                    'rgba(75, 192, 192, 0.7)',
+                    'rgba(153, 102, 255, 0.7)'
+                ],
+                borderColor: [
+                    'rgba(54, 162, 235, 1)',
+                    'rgba(255, 99, 132, 1)',
+                    'rgba(255, 206, 86, 1)',
+                    'rgba(75, 192, 192, 1)',
+                    'rgba(153, 102, 255, 1)'
+                ],
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'top',
+                },
+                tooltip: {
+                    callbacks: {
+                        label: function(context) {
+                            return context.parsed.y + ' meters';
+                        }
+                    }
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    title: {
+                        display: true,
+                        text: 'Meters Drilled'
+                    }
+                },
+                x: {
+                    title: {
+                        display: true,
+                        text: 'Block Names'
+                    }
+                }
+            }
+        }
+    });
+    
+    // Status Chart (Doughnut)
+    const statusCtx = document.getElementById('statusChart').getContext('2d');
+    const statusChart = new Chart(statusCtx, {
+        type: 'doughnut',
+        data: {
+            labels: ['Completed', 'In Progress', 'Not Started', 'On Hold'],
+            datasets: [{
+                data: [45, 25, 15, 5],
+                backgroundColor: [
+                    'rgba(40, 167, 69, 0.7)',
+                    'rgba(13, 110, 253, 0.7)',
+                    'rgba(108, 117, 125, 0.7)',
+                    'rgba(255, 193, 7, 0.7)'
+                ],
+                borderColor: [
+                    'rgba(40, 167, 69, 1)',
+                    'rgba(13, 110, 253, 1)',
+                    'rgba(108, 117, 125, 1)',
+                    'rgba(255, 193, 7, 1)'
+                ],
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'right',
+                },
+                tooltip: {
+                    callbacks: {
+                        label: function(context) {
+                            const label = context.label || '';
+                            const value = context.parsed || 0;
+                            const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                            const percentage = Math.round((value / total) * 100);
+                            return `${label}: ${value} (${percentage}%)`;
+                        }
+                    }
+                }
+            },
+            cutout: '70%'
+        }
+    });
+</script>
+{% endblock %}

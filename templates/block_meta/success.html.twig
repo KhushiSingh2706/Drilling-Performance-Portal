@@ -1,0 +1,96 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Submission Successful{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <style>
+        body {
+            background: linear-gradient(135deg, #d4edda 0%, #a8d5ba 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .success-card {
+            background: white;
+            padding: 2.5rem 3rem;
+            border-radius: 12px;
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12);
+            max-width: 520px;
+            text-align: center;
+        }
+
+        .success-icon {
+            font-size: 4rem;
+            color: #28a745;
+            margin-bottom: 1rem;
+        }
+
+        h2 {
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: #155724;
+        }
+
+        .submitted-data {
+            text-align: left;
+            margin-top: 1rem;
+            font-size: 1rem;
+            color: #333;
+        }
+
+        .submitted-data p {
+            margin: 0.4rem 0;
+        }
+
+        .btn-container {
+            margin-top: 2.5rem; /* Move button further down */
+        }
+
+        .btn-info {
+            background-color: #17a2b8;
+            border: none;
+            padding: 0.6rem 1.6rem;
+            font-weight: 600;
+            font-size: 1rem;
+            border-radius: 6px;
+            color: white;
+            transition: background-color 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-info:hover {
+            background-color: #138496;
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+<div class="success-card">
+    <div class="success-icon">&#10004;</div>
+    <h2>Block Metadata Submitted Successfully!</h2>
+
+    <div class="submitted-data">
+        <p><strong>Block:</strong> {{ data.block }}</p>
+        <p><strong>Coal Field:</strong> {{ data.coalField }}</p>
+        <p><strong>State:</strong> {{ data.state }}</p>
+        <p><strong>District 1:</strong> {{ data.district1 }}</p>
+        <p><strong>District 2:</strong> {{ data.district2 }}</p>
+
+        <p><strong>Area:</strong> {{ data.area }}</p>
+        <p><strong>Agency:</strong> {{ data.agency }}</p>
+        <p><strong>Fund Type:</strong> {{ data.fundType }}</p>
+        <p><strong>Envisaged Meterage:</strong> {{ data.envisagedMeterage }}</p>
+        <p><strong>Drilled up to March 2024:</strong> {{ data.drilledUptoMarch2024 }}</p>
+        <p><strong>proposed Drilling FY 2024:</strong> {{ data.proposedDrillingFy2024 }}</p>
+        <!-- Add more fields as needed -->
+    </div>
+ <div class="btn-container">
+        <a href="{{ path('blockmeta_new') }}" class="btn-info">Submit Another</a>
+    </div>
+</div>
+{% endblock %}
